@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compass Pro</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#172337;--muted:#718096;--line:#e6ebf2;--blue:#2563eb;--blue2:#dce9ff;--red:#e05252;--shadow:0 18px 50px rgba(31,52,84,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,84px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:18px;letter-spacing:-.4px}.brand-mark{width:36px;height:36px;border-radius:11px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-size:21px}
+.status{font-size:12px;color:#16845b;background:#e8f7f0;padding:8px 12px;border-radius:30px;font-weight:650}
+main{max-width:1050px;margin:0 auto;padding:48px 22px 60px}.intro{text-align:center;margin-bottom:30px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.intro h1{font-size:clamp(30px,5vw,43px);letter-spacing:-1.5px;margin:10px 0 8px}.intro p{color:var(--muted);margin:0;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:22px;align-items:stretch}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px}.compass-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:490px}.heading-label{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:1.5px;text-transform:uppercase}.heading{font-size:58px;font-weight:780;letter-spacing:-3px;margin:5px 0 0;font-variant-numeric:tabular-nums}.direction{font-size:15px;font-weight:700;color:var(--blue);margin:0 0 18px}.dial{width:min(100%,340px);aspect-ratio:1;position:relative;border-radius:50%;background:radial-gradient(circle,#fff 0 58%,#f6f8fc 59% 100%);border:1px solid #e8edf5;box-shadow:inset 0 0 0 9px #f7f9fc,0 12px 32px rgba(32,55,91,.08)}
+.dial:before{content:"";position:absolute;inset:17px;border:1px solid #e1e8f2;border-radius:50%}.tick-ring{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#9aa9bd 0deg 1deg,transparent 1deg 15deg);mask:radial-gradient(circle,transparent 0 76%,#000 76.5% 78%,transparent 78.5%)}
+.cardinal{position:absolute;font-size:13px;font-weight:800;color:#65758c;transform:translate(-50%,-50%)}.north{top:9%;left:50%;color:var(--red)}.east{top:50%;left:91%}.south{top:91%;left:50%}.west{top:50%;left:9%}.diagonal{position:absolute;font-size:10px;font-weight:700;color:#9aa7b8;transform:translate(-50%,-50%)}.ne{top:21%;left:79%}.se{top:79%;left:79%}.sw{top:79%;left:21%}.nw{top:21%;left:21%}
+.needle-wrap{position:absolute;inset:0;display:grid;place-items:center;transition:transform .35s ease}.needle{width:28px;height:205px;position:relative}.needle:before{content:"";position:absolute;left:5px;top:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:103px solid var(--red);filter:drop-shadow(0 2px 2px #c94b4b33)}.needle:after{content:"";position:absolute;left:5px;bottom:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:103px solid #9aa8bc}.hub{position:absolute;width:18px;height:18px;background:#fff;border:5px solid #34445e;border-radius:50%;z-index:2;box-shadow:0 2px 5px #0002}
+.side{display:flex;flex-direction:column;gap:18px}.readout{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:15px;border:1px solid var(--line);border-radius:15px;background:#fbfcfe}.stat span{display:block;color:var(--muted);font-size:11px;font-weight:650;margin-bottom:7px}.stat strong{font-size:21px;letter-spacing:-.5px}.section-title{font-size:14px;font-weight:750;margin:0 0 15px}.control-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:10px}.control-label strong{color:var(--ink)}input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}.number-row{display:flex;gap:9px;margin-top:13px}.number-row input{min-width:0;flex:1;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;outline:none}.number-row input:focus{border-color:var(--blue)}button{border:0;border-radius:11px;padding:11px 15px;font:inherit;font-size:12px;font-weight:750;cursor:pointer;transition:.2s}.primary{background:var(--blue);color:#fff}.primary:hover{background:#1d4ed8}.secondary{background:#eef2f8;color:#34445e}.secondary:hover{background:#e3eaf4}.buttons{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}.note{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 0 0}.formula{background:#f5f8ff;border:1px solid #e5edff;border-radius:13px;padding:14px;font-size:12px;line-height:1.7;color:#4a5b75}.formula code{color:#1d4ed8;font-weight:750;font-size:12px}.footer{text-align:center;color:#98a3b3;font-size:11px;margin-top:25px}
+@media(max-width:760px){main{padding-top:32px}.layout{grid-template-columns:1fr}.compass-panel{min-height:430px}.dial{width:min(82vw,320px)}.heading{font-size:50px}header{height:66px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="brand-mark">✥</div>Compass Pro</div><div class="status" id="status">● Manual mode</div></header>
+<main>
+  <section class="intro"><div class="eyebrow">Direction finder</div><h1>Find your direction.</h1><p>A simple digital compass with real-time heading and degree controls.</p></section>
+  <section class="layout">
+    <div class="panel compass-panel">
+      <div class="heading-label">Current heading</div><div class="heading" id="heading">000°</div><div class="direction" id="direction">North</div>
+      <div class="dial" aria-label="Compass dial">
+        <div class="tick-ring"></div>
+        <span class="cardinal north">N</span><span class="cardinal east">E</span><span class="cardinal south">S</span><span class="cardinal west">W</span>
+        <span class="diagonal ne">NE</span><span class="diagonal se">SE</span><span class="diagonal sw">SW</span><span class="diagonal nw">NW</span>
+        <div class="needle-wrap" id="needle"><div class="needle"></div></div><div class="hub"></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="panel"><h2 class="section-title">Direction details</h2><div class="readout"><div class="stat"><span>HEADING</span><strong id="detailDegrees">0°</strong></div><div class="stat"><span>COMPASS POINT</span><strong id="detailDirection">N</strong></div></div></div>
+      <div class="panel"><h2 class="section-title">Adjust heading</h2><div class="control-label"><span>Rotate compass</span><strong id="rangeValue">0°</strong></div><input id="range" type="range" min="0" max="359" value="0"/><div class="number-row"><input id="degreeInput" type="number" min="0" max="359" value="0" aria-label="Enter heading in degrees"/><button class="primary" id="setButton">Set angle</button></div><div class="buttons"><button class="secondary" id="resetButton">Reset to North</button><button class="secondary" id="sensorButton">Use device sensor</button></div><p class="note" id="sensorNote">Manual mode lets you test any heading from 0° to 359°. Device sensor support depends on your browser and hardware.</p></div>
+      <div class="panel"><h2 class="section-title">Math behind the compass</h2><div class="formula">Normalized heading = <code>angle mod 360</code><br/>The result always stays within one full rotation (0°–359°). The nearest compass direction is selected from the eight main directions.</div></div>
+    </aside>
+  </section>
+  <div class="footer">COMPASS PRO · DISCRETE MATHEMATICS 2 · PROGRAMMING APPLICATION</div>
+</main>
+<script>
+const directions=['North','Northeast','East','Southeast','South','Southwest','West','Northwest'];
+const shortDirections=['N','NE','E','SE','S','SW','W','NW'];
+let currentAngle=0;
+const $=id=>document.getElementById(id);
+function normalizeAngle(value){return ((value%360)+360)%360;}
+function getDirection(angle){const index=Math.round(normalizeAngle(angle)/45)%8;return {full:directions[index],short:shortDirections[index]};}
+function updateCompass(value){currentAngle=normalizeAngle(Number(value)||0);const rounded=Math.round(currentAngle);const direction=getDirection(currentAngle);$('heading').textContent=String(rounded).padStart(3,'0')+'°';$('direction').textContent=direction.full;$('detailDegrees').textContent=rounded+'°';$('detailDirection').textContent=direction.short;$('range').value=rounded;$('rangeValue').textContent=rounded+'°';$('degreeInput').value=rounded;$('needle').style.transform=`rotate(${currentAngle}deg)`;}
+$('range').addEventListener('input',e=>updateCompass(e.target.value));
+$('setButton').addEventListener('click',()=>{const value=Number($('degreeInput').value);if(!Number.isFinite(value)){alert('Please enter a valid angle.');return;}updateCompass(value);});
+$('degreeInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('setButton').click();});
+$('resetButton').addEventListener('click',()=>{updateCompass(0);$('status').textContent='● Manual mode';});
+$('sensorButton').addEventListener('click',async()=>{
+  if(!('DeviceOrientationEvent' in window)){ $('sensorNote').textContent='This device or browser does not support orientation sensors. You can continue using manual mode.';return; }
+  try{
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      const permission=await DeviceOrientationEvent.requestPermission();
+      if(permission!=='granted')throw new Error('Permission was not granted.');
+    }
+    window.addEventListener('deviceorientationabsolute',handleOrientation,true);
+    window.addEventListener('deviceorientation',handleOrientation,true);
+    $('status').textContent='● Sensor mode';$('sensorNote').textContent='Move or rotate your device to update the heading. Sensor readings may vary by device and browser.';
+  }catch(error){$('sensorNote').textContent='Sensor access is unavailable: '+error.message+' You can continue using manual mode.';}
+});
+function handleOrientation(event){let heading;if(typeof event.webkitCompassHeading==='number'){heading=event.webkitCompassHeading;}else if(typeof event.alpha==='number'){heading=360-event.alpha;}else{return;}$('status').textContent='● Sensor mode';updateCompass(heading);}
+updateCompass(0);
+</script>
+</body>
+</html>
